@@ -227,14 +227,38 @@
   /* ---------- GSAP: pinned journey + parallax ---------- */
   if (hasGsap && !reduced) {
     gsap.registerPlugin(ScrollTrigger);
-    const mm = gsap.matchMedia();
-    mm.add('(min-width: 901px)', () => {
-      const track = $('.journey__track');
-      const dist = () => Math.max(0, track.scrollWidth - innerWidth);
-      gsap.timeline({ scrollTrigger: { trigger: '.journey', pin: '.journey__pin', start: 'top top', end: () => '+=' + dist(), scrub: 0.8, invalidateOnRefresh: true } })
-        .to(track, { x: () => -dist(), ease: 'none' }, 0)
-        .to('.journey__rule span', { scaleX: 1, ease: 'none' }, 0);
+    const track = $('.journey__track');
+    const steps = $$('.step');
+    const dist = () => Math.max(0, track.scrollWidth - innerWidth);
+
+    function updateActiveStep(progress) {
+      if (!steps.length) return;
+      const idx = Math.min(steps.length - 1, Math.floor(progress * steps.length));
+      steps.forEach((s, i) => s.classList.toggle('is-active', i === idx));
+    }
+
+    gsap.timeline({
+      scrollTrigger: {
+        trigger: '.journey',
+        pin: '.journey__pin',
+        start: 'top top',
+        end: () => '+=' + dist(),
+        scrub: 0.8,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => updateActiveStep(self.progress)
+      }
+    })
+      .to(track, { x: () => -dist(), ease: 'none' }, 0)
+      .to('.journey__rule span', { scaleX: 1, ease: 'none' }, 0);
+
+    // Tap/touch on step cards on mobile to highlight
+    steps.forEach((s) => {
+      s.addEventListener('click', () => {
+        steps.forEach((other) => other.classList.remove('is-active'));
+        s.classList.add('is-active');
+      });
     });
+
     gsap.to('.hero__visual', { yPercent: -8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
     gsap.from('.footer__name', { yPercent: 45, ease: 'none', scrollTrigger: { trigger: '.footer', start: 'top bottom', end: 'bottom bottom', scrub: true } });
     addEventListener('load', () => ScrollTrigger.refresh());
