@@ -380,8 +380,12 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .step h3 { font-family: var(--display); font-weight: 600; font-stretch: 90%; font-size: clamp(22px, 2vw, 30px); letter-spacing: -.035em; line-height: 1.08; }
 .step p { color: var(--mute-d); font-size: 15.5px; }
 .step .mono { margin-top: auto; color: var(--steel); padding-top: 16px; border-top: 1px solid var(--line-d); }
-.step--cta { background: var(--amber); color: var(--ink); justify-content: space-between; border-color: transparent; }
-.step--cta:hover, .step--cta.is-active { background: var(--amber); border-color: transparent; }
+.step.step--cta,
+.step.step--cta:hover,
+.step.step--cta.is-active,
+.step.step--cta:focus-within { background: var(--amber); color: var(--ink); justify-content: space-between; border-color: transparent; }
+.step.step--cta:hover,
+.step.step--cta.is-active { box-shadow: 0 24px 48px -20px rgba(242, 180, 65, .45); }
 .step--cta h3 { font-size: clamp(36px, 3.4vw, 56px); line-height: .95; letter-spacing: -.05em; font-stretch: 84%; }
 .step--cta .btn { align-self: flex-start; }
 .step--cta .btn--ink::before { background: var(--bone); }
@@ -479,8 +483,8 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .footer__cols .mono { color: var(--mute-d); margin-bottom: 8px; }
 .footer__cols a { font-size: 15px; width: fit-content; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .5s var(--ease), color .3s; }
 .footer__cols a:hover { background-size: 100% 1px; color: var(--amber); }
-.footer__name { font-family: var(--display); font-weight: 750; font-stretch: 78%; font-size: clamp(40px, 11.6vw, 232px); line-height: .8; letter-spacing: -.06em; white-space: nowrap; text-transform: uppercase; margin-top: clamp(60px, 9vw, 130px); color: transparent; -webkit-text-stroke: 1px rgba(236, 232, 223, .34); transition: color .8s var(--ease), -webkit-text-stroke-color .8s; }
-.footer__name:hover { color: var(--amber); -webkit-text-stroke-color: var(--amber); }
+.footer__name { font-family: var(--display); font-weight: 750; font-stretch: 78%; font-size: clamp(40px, 11.6vw, 232px); line-height: .82; letter-spacing: -.06em; white-space: nowrap; text-transform: uppercase; margin-top: clamp(60px, 9vw, 130px); color: var(--bone); transition: color .6s var(--ease); }
+.footer__name:hover { color: var(--amber); }
 .footer__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 32px; padding-block: 28px 30px; margin-top: clamp(24px, 3vw, 44px); border-top: 1px solid var(--line-d); font-size: 12.5px; color: var(--mute-d); }
 .footer__base a:hover { color: var(--amber); }
 
