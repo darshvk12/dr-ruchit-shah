@@ -128,7 +128,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .menu p { color: var(--mute-d); }
 
 /* ---------- hero ---------- */
-.hero { --mx: 70%; --my: 35%; position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; padding-top: clamp(92px, 11.5vh, 136px); overflow: hidden;
+.hero { --mx: 70%; --my: 35%; position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; padding-top: clamp(86px, 11vh, 134px); overflow: hidden;
   background: radial-gradient(60vmax 60vmax at 82% 8%, var(--navy), transparent 70%), var(--ink); }
 .hero__grid-bg { position: absolute; inset: 0; pointer-events: none;
   background-image: linear-gradient(rgba(142, 163, 192, .16) 1px, transparent 1px), linear-gradient(90deg, rgba(142, 163, 192, .16) 1px, transparent 1px);
@@ -149,7 +149,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(18px, 2.4vh, 32px); }
 
 /* ---------- Hero Orthopaedic Anatomical Blueprint Console ---------- */
-.hero__visual { position: relative; justify-self: end; width: 100%; max-width: clamp(320px, 50vh, 470px); perspective: 1200px; }
+.hero__visual { position: relative; justify-self: end; width: 100%; max-width: clamp(320px, 47vh, 470px); perspective: 1200px; }
 .ortho-console {
   position: relative;
   border-radius: 26px;
@@ -167,8 +167,8 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
   border-bottom: 1px solid var(--line-d);
   background: rgba(7, 11, 20, .65);
 }
-.ortho-console__status { display: flex; align-items: center; gap: 8px; color: var(--steel); }
-.ortho-console__status .mono { font-size: 10.5px; }
+.ortho-console__status { display: flex; align-items: center; gap: 7px; color: var(--steel); white-space: nowrap; }
+.ortho-console__status .mono { font-size: 9.5px; letter-spacing: .06em; }
 .ortho-console__tabs { display: flex; gap: 4px; background: rgba(236, 232, 223, .05); padding: 3px; border-radius: 999px; border: 1px solid var(--line-d); }
 .ortho-tab {
   padding: 5px 11px; border-radius: 999px;
@@ -267,14 +267,14 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
   background: rgba(7, 11, 20, .72);
 }
 .ortho-console__foot div { display: grid; gap: 2px; }
-.ortho-console__foot span { font-size: 9.5px; color: var(--steel); }
-.ortho-console__foot strong { font-size: 11px; color: var(--bone); font-weight: 500; }
+.ortho-console__foot span { font-size: 9px; color: var(--steel); }
+.ortho-console__foot strong { font-size: 10px; color: var(--bone); font-weight: 500; white-space: nowrap; }
 
-.plate { margin: 10px auto 0; width: fit-content; max-width: 100%; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line-d); background: rgba(8, 13, 22, .65); display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 10px; align-items: baseline; text-align: center; }
-.plate strong { font-family: var(--display); font-weight: 600; font-stretch: 92%; font-size: 14.5px; letter-spacing: -.02em; }
-.plate span { font-size: 11.5px; color: var(--mute-d); }
+.plate { margin: 10px auto 0; width: fit-content; max-width: 100%; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line-d); background: rgba(8, 13, 22, .65); display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 10px; align-items: baseline; text-align: center; }
+.plate strong { font-family: var(--display); font-weight: 600; font-stretch: 92%; font-size: 14px; letter-spacing: -.02em; }
+.plate span { font-size: 11px; color: var(--mute-d); }
 
-.hero__foot { position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-block: clamp(16px, 2.2vh, 34px); margin-top: clamp(16px, 2.4vh, 42px); border-top: 1px solid var(--line-d); color: var(--mute-d); }
+.hero__foot { position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-block: clamp(14px, 2vh, 32px); margin-top: clamp(14px, 2vh, 40px); border-top: 1px solid var(--line-d); color: var(--mute-d); }
 .hero__creds { display: flex; gap: clamp(24px, 5vw, 80px); }
 .hero__creds li { display: grid; gap: 4px; }
 .hero__creds b { font-family: var(--display); font-weight: 600; font-stretch: 86%; font-size: clamp(22px, 2.2vw, 34px); line-height: 1; color: var(--bone); letter-spacing: -.035em; }
