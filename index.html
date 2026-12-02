@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dr. Ruchit Shah — Orthopaedic, Spine and Joint Replacement Surgeon, Mumbai</title>
-<meta name="description" content="Dr. Ruchit Shah (MBBS, MS Orthopaedics, gold medallist) is an orthopaedic, spine and joint replacement surgeon consulting at 206 Reasons Orthocare Clinic, Forjett Street, Mumbai.">
+<meta name="description" content="Dr. Ruchit Shah (MBBS, MS Orthopaedics, gold medallist) is an orthopaedic, spine and robotic joint replacement surgeon consulting at 206 Reasons Orthocare Clinic, Forjett Street, Mumbai.">
 <meta name="theme-color" content="#080d16">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23080d16'/%3E%3Cpath d='M30 70 50 46 72 30' fill='none' stroke='%23ece8df' stroke-width='7' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='46' r='11' fill='%23f2b441'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,10 +26,11 @@
   <div class="loader__inner">
     <div class="loader__num"><span class="loader__count">0</span><i>/206</i></div>
     <div class="loader__bar"><span></span></div>
-    <div class="loader__row"><span class="mono">Dr. Ruchit Shah</span><span class="mono">Counting bones</span></div>
+    <div class="loader__row"><span class="mono">Dr. Ruchit Shah · Orthocare</span><span class="mono">Calibrating kinematics</span></div>
   </div>
 </div>
 
+<div class="grain" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"><span></span></div>
 <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
 <div class="cursor-dot" aria-hidden="true"></div>
@@ -67,41 +68,242 @@
 <!-- ============ HERO ============ -->
 <section class="hero">
   <div class="hero__grid-bg" aria-hidden="true"></div>
+  <div class="hero__glow" aria-hidden="true"></div>
   <div class="hero__layout wrap">
     <div class="hero__copy">
-      <p class="tag hero__tag"><span class="tag__dot"></span>Orthopaedic · Spine · Joint replacement surgeon</p>
+      <p class="tag hero__tag"><span class="tag__dot"></span>Orthopaedic · Spine · Robotic joint replacement</p>
       <h1 class="hero__title">
         <span class="line"><span class="line__in">Get back to</span></span>
         <span class="line"><span class="line__in"><span class="rot"><em class="is-active">walking.</em><em>climbing.</em><em>lifting.</em><em>playing.</em><em>living.</em></span></span></span>
         <span class="line"><span class="line__in">Without the pain.</span></span>
       </h1>
-      <p class="hero__lede" data-hero-fade>I am Dr. Ruchit Shah, an orthopaedic surgeon in South Mumbai treating knees, hips, shoulders, spines and fractures at 206 Reasons Orthocare Clinic.</p>
+      <p class="hero__lede" data-hero-fade>I am Dr. Ruchit Shah, a gold-medallist orthopaedic, spine and robotic joint replacement surgeon in South Mumbai at 206 Reasons Orthocare Clinic.</p>
       <div class="hero__actions" data-hero-fade>
         <a class="btn btn--amber btn--lg" href="#book" data-magnetic><span class="btn__dot"></span>Book an appointment</a>
         <a class="btn btn--ghost btn--lg" href="#expertise" data-magnetic>Where does it hurt?</a>
       </div>
     </div>
 
+    <!-- Interactive Anatomical & Robotic Joint Blueprint Console -->
     <div class="hero__visual" data-hero-fade>
-      <div class="dial">
-        <svg class="dial__svg" viewBox="0 0 400 400" aria-hidden="true">
-          <g class="dial__ticks"></g>
-          <circle cx="200" cy="200" r="168" class="dial__ring"/>
-          <circle cx="200" cy="200" r="126" class="dial__ring dial__ring--in"/>
-          <path class="dial__arc" fill="none"/>
-          <line class="dial__arm dial__arm--fixed" x1="200" y1="330" x2="200" y2="372"/>
-          <g class="dial__mover"><line class="dial__arm" x1="200" y1="330" x2="200" y2="372"/><circle cx="200" cy="350" r="5" class="dial__knob"/></g>
-        </svg>
-        <div class="dial__core">
-          <div class="dial__fallback"><b>206</b><span>bones in your body.<br>Every one a reason to move.</span></div>
-          <!-- Drop a photo at assets/portrait.jpg and it appears here automatically -->
-          <img src="assets/portrait.jpg" alt="Portrait of Dr. Ruchit Shah" onerror="this.remove()">
+      <div class="ortho-console" data-tilt>
+        <div class="ortho-console__bar">
+          <div class="ortho-console__status">
+            <span class="tag__dot"></span>
+            <span class="mono">ORTHO-CAD // KINEMATICS</span>
+          </div>
+          <div class="ortho-console__tabs" role="tablist" aria-label="Anatomical joint preview">
+            <button type="button" class="ortho-tab is-active" data-joint="knee" role="tab" aria-selected="true">Knee</button>
+            <button type="button" class="ortho-tab" data-joint="spine" role="tab" aria-selected="false">Spine</button>
+            <button type="button" class="ortho-tab" data-joint="hip" role="tab" aria-selected="false">Hip</button>
+          </div>
         </div>
-        <div class="dial__read mono"><span>Range of motion</span><b><span class="dial__deg">0</span>°</b></div>
+
+        <div class="ortho-viewport">
+          <div class="ortho-scanline" aria-hidden="true"></div>
+          <div class="ortho-corner ortho-corner--tl" aria-hidden="true"></div>
+          <div class="ortho-corner ortho-corner--tr" aria-hidden="true"></div>
+          <div class="ortho-corner ortho-corner--bl" aria-hidden="true"></div>
+          <div class="ortho-corner ortho-corner--br" aria-hidden="true"></div>
+
+          <!-- Top Floating Telemetry -->
+          <div class="ortho-hud">
+            <div class="ortho-hud__metric">
+              <span class="mono" data-hud-label>FLEXION ANGLE</span>
+              <b><span class="ortho-deg">24</span><span class="ortho-unit" data-hud-unit>°</span></b>
+            </div>
+            <button type="button" class="ortho-implant-toggle is-on" id="implantToggle" aria-pressed="true" title="Toggle Robotic Prosthesis Alignment Overlay">
+              <span class="implant-dot"></span>
+              <span class="mono">Robotic overlay</span>
+            </button>
+          </div>
+
+          <!-- VIEW 1: KNEE ARTHROPLASTY & KINEMATICS -->
+          <svg class="ortho-svg is-active" data-joint-view="knee" viewBox="0 -42 420 442" aria-label="Interactive anatomical knee joint and robotic arthroplasty blueprint">
+            <defs>
+              <linearGradient id="boneGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ece8df" stop-opacity="0.22"/>
+                <stop offset="55%" stop-color="#8ea3c0" stop-opacity="0.09"/>
+                <stop offset="100%" stop-color="#12203a" stop-opacity="0.35"/>
+              </linearGradient>
+              <linearGradient id="implantGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f8d27a" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#f2b441" stop-opacity="0.35"/>
+              </linearGradient>
+              <pattern id="trabecular" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                <line x1="0" y1="0" x2="0" y2="8" stroke="#ece8df" stroke-opacity="0.08" stroke-width="0.8"/>
+              </pattern>
+            </defs>
+
+            <!-- Mechanical Axis Guide -->
+            <line x1="210" y1="18" x2="210" y2="385" class="axis-line"/>
+            <circle cx="210" cy="202" r="78" class="compass-ring"/>
+            <circle cx="210" cy="202" r="46" class="compass-ring compass-ring--dash"/>
+
+            <!-- Distal Femur (Fixed Upper Bone) -->
+            <g class="bone-femur">
+              <path d="M174 18 C176 76 172 118 158 148 C144 172 146 198 168 206 C182 211 196 202 204 196 C210 192 216 196 222 202 C234 210 254 206 262 192 C272 174 260 144 250 118 C242 86 244 52 246 18 Z" fill="url(#boneGrad)" class="bone-shell"/>
+              <path d="M180 22 C182 78 178 118 166 146 C154 170 156 192 174 198 C186 202 198 194 206 189 C212 185 218 189 224 194 C234 201 250 198 256 186 C264 170 252 142 244 118 C236 86 238 52 240 22 Z" fill="url(#trabecular)"/>
+              <!-- Femoral Cortical Marrow Line -->
+              <path d="M198 20 C200 72 198 112 194 140 M224 20 C222 72 224 112 228 140" class="bone-inner"/>
+              <!-- Robotic Femoral Implant Component -->
+              <path class="implant-layer" d="M156 164 C150 184 156 202 174 206 C188 209 199 200 207 195 C213 192 219 196 226 201 C239 208 256 203 261 189 C265 178 260 166 254 156 L246 164 C249 175 246 188 236 191 C226 193 218 184 209 184 C200 184 192 194 180 192 C168 190 163 178 166 164 Z" fill="url(#implantGrad)" stroke="#f2b441" stroke-width="1.3"/>
+              <!-- Robotic Femoral Cut Plane -->
+              <line x1="142" y1="166" x2="278" y2="166" class="cut-guide implant-layer"/>
+            </g>
+
+            <!-- Articular Joint Space Cushion Glow -->
+            <ellipse cx="210" cy="209" rx="46" ry="7" class="joint-glow"/>
+
+            <!-- Articulating Lower Assembly (Tibia + Fibula + Patella Tracking) -->
+            <g class="knee-pivot" id="kneePivot">
+              <!-- Patella (Kneecap) -->
+              <path d="M138 158 C126 162 122 178 128 192 C133 203 144 204 150 194 C154 184 150 160 138 158 Z" fill="url(#boneGrad)" class="bone-shell"/>
+              <path d="M139 196 L158 248" class="tendon-line"/>
+
+              <!-- Proximal Tibia (Shin Bone) -->
+              <path d="M158 216 C158 232 168 248 176 276 C182 308 182 350 180 385 L234 385 C234 350 234 306 242 276 C249 248 262 232 262 216 C250 212 230 214 210 214 C190 214 170 212 158 216 Z" fill="url(#boneGrad)" class="bone-shell"/>
+              <path d="M166 222 C168 236 176 250 183 276 C188 308 188 350 186 382 L228 382 C228 348 228 306 235 276 C242 250 252 236 254 222 Z" fill="url(#trabecular)"/>
+              <!-- Tibial Shaft Axis -->
+              <line x1="208" y1="226" x2="208" y2="380" class="bone-inner"/>
+
+              <!-- Fibula -->
+              <path d="M254 242 C264 244 270 256 266 274 C262 308 260 350 262 385 L246 385 C245 348 247 308 250 274 C252 258 248 244 254 242 Z" fill="url(#boneGrad)" class="bone-shell bone-shell--thin"/>
+
+              <!-- Robotic Tibial Baseplate & Polyethylene Insert -->
+              <g class="implant-layer">
+                <rect x="160" y="213" width="100" height="8" rx="3" fill="url(#implantGrad)" stroke="#f2b441" stroke-width="1.2"/>
+                <path d="M196 221 L224 221 L217 254 L203 254 Z" fill="url(#implantGrad)" stroke="#f2b441" stroke-width="1.1"/>
+              </g>
+            </g>
+
+            <!-- Precision Callout Markers -->
+            <g class="callout">
+              <circle cx="238" cy="178" r="3.5" class="callout__dot"/>
+              <line x1="238" y1="178" x2="294" y2="146" class="callout__line"/>
+              <text x="298" y="143" class="callout__txt">FEMORAL CONDYLE</text>
+              <text x="298" y="155" class="callout__sub">CR / PS CUT 0.5mm</text>
+            </g>
+            <g class="callout">
+              <circle cx="136" cy="178" r="3.5" class="callout__dot"/>
+              <line x1="136" y1="178" x2="88" y2="152" class="callout__line"/>
+              <text x="24" y="149" class="callout__txt">PATELLA</text>
+              <text x="24" y="161" class="callout__sub">TRACKING</text>
+            </g>
+            <g class="callout">
+              <circle cx="210" cy="216" r="4" class="callout__dot"/>
+              <line x1="210" y1="216" x2="294" y2="232" class="callout__line"/>
+              <text x="298" y="229" class="callout__txt">TIBIAL PLATEAU</text>
+              <text x="298" y="241" class="callout__sub">BALANCED GAP</text>
+            </g>
+          </svg>
+
+          <!-- VIEW 2: LUMBAR SPINE & INTERVERTEBRAL DISCS -->
+          <svg class="ortho-svg" data-joint-view="spine" viewBox="0 -42 420 442" aria-label="Lumbar spine vertebrae and disc alignment blueprint">
+            <line x1="210" y1="24" x2="210" y2="378" class="axis-line"/>
+            <!-- Spinal Canal Glow -->
+            <path d="M236 42 Q248 180 232 340" class="spinal-canal"/>
+
+            <g class="spine-stack">
+              <!-- L1 -->
+              <g class="vertebra" style="--v:0">
+                <path d="M168 48 C168 42 222 42 226 48 L226 84 C222 90 168 90 168 84 Z" fill="url(#boneGrad)" class="bone-shell"/>
+                <path d="M226 56 L266 64 L264 76 L226 74 Z" fill="url(#boneGrad)" class="bone-shell bone-shell--thin"/>
+                <rect x="172" y="92" width="50" height="10" rx="5" class="disc-cushion"/>
+              </g>
+              <!-- L2 -->
+              <g class="vertebra" style="--v:1">
+                <path d="M164 106 C164 100 220 100 224 106 L224 142 C220 148 164 148 164 142 Z" fill="url(#boneGrad)" class="bone-shell"/>
+                <path d="M224 114 L268 122 L265 135 L224 132 Z" fill="url(#boneGrad)" class="bone-shell bone-shell--thin"/>
+                <rect x="168" y="150" width="52" height="11" rx="5" class="disc-cushion"/>
+              </g>
+              <!-- L3 -->
+              <g class="vertebra" style="--v:2">
+                <path d="M162 165 C162 159 220 159 224 165 L224 203 C220 209 162 209 162 203 Z" fill="url(#boneGrad)" class="bone-shell"/>
+                <path d="M224 174 L270 183 L266 196 L224 192 Z" fill="url(#boneGrad)" class="bone-shell bone-shell--thin"/>
+                <rect x="166" y="211" width="54" height="11" rx="5" class="disc-cushion disc-cushion--focus"/>
+              </g>
+              <!-- L4 -->
+              <g class="vertebra" style="--v:3">
+                <path d="M166 226 C166 220 224 220 228 226 L228 264 C224 270 166 270 166 264 Z" fill="url(#boneGrad)" class="bone-shell"/>
+                <path d="M228 236 L272 246 L268 258 L228 254 Z" fill="url(#boneGrad)" class="bone-shell bone-shell--thin"/>
+                <rect x="170" y="272" width="54" height="11" rx="5" class="disc-cushion"/>
+              </g>
+              <!-- L5 & Sacrum -->
+              <g class="vertebra" style="--v:4">
+                <path d="M174 287 C174 281 232 281 236 289 L232 326 C224 332 178 330 174 324 Z" fill="url(#boneGrad)" class="bone-shell"/>
+                <path d="M180 336 C198 336 224 340 236 352 L222 380 L196 378 Z" fill="url(#boneGrad)" class="bone-shell bone-shell--thin"/>
+              </g>
+
+              <!-- Pedicle Alignment Screws (Robotic Spine Overlay) -->
+              <g class="implant-layer">
+                <line x1="212" y1="184" x2="256" y2="184" stroke="#f2b441" stroke-width="3" stroke-linecap="round"/>
+                <line x1="216" y1="245" x2="260" y2="245" stroke="#f2b441" stroke-width="3" stroke-linecap="round"/>
+                <line x1="252" y1="176" x2="256" y2="254" stroke="#f2b441" stroke-width="2.2" stroke-linecap="round"/>
+              </g>
+            </g>
+
+            <g class="callout">
+              <circle cx="164" cy="184" r="3.5" class="callout__dot"/>
+              <line x1="164" y1="184" x2="96" y2="162" class="callout__line"/>
+              <text x="22" y="159" class="callout__txt">VERTEBRAL BODY</text>
+              <text x="22" y="171" class="callout__sub">L3 LORDOSIS</text>
+            </g>
+            <g class="callout">
+              <circle cx="220" cy="216" r="4" class="callout__dot"/>
+              <line x1="220" y1="216" x2="296" y2="216" class="callout__line"/>
+              <text x="300" y="213" class="callout__txt">L3–L4 DISC</text>
+              <text x="300" y="225" class="callout__sub">DECOMPRESSED</text>
+            </g>
+          </svg>
+
+          <!-- VIEW 3: HIP ARTHROPLASTY & ACETABULAR CUP -->
+          <svg class="ortho-svg" data-joint-view="hip" viewBox="0 -42 420 442" aria-label="Hip joint socket and femoral head blueprint">
+            <line x1="182" y1="20" x2="182" y2="380" class="axis-line"/>
+            <!-- Pelvis / Acetabulum Socket -->
+            <path d="M98 48 C118 32 162 34 186 58 C206 78 214 114 202 138 C184 134 156 144 148 168 C142 186 154 208 176 216 C164 238 134 246 112 228 C88 206 72 158 76 112 C78 82 86 60 98 48 Z" fill="url(#boneGrad)" class="bone-shell"/>
+            <!-- Acetabular Titanium Cup Overlay -->
+            <path class="implant-layer" d="M148 162 A34 34 0 0 1 206 144" fill="none" stroke="#f2b441" stroke-width="5.5" stroke-linecap="round"/>
+            <!-- Cup Inclination Angle Arc -->
+            <circle cx="182" cy="176" r="56" class="compass-ring compass-ring--dash"/>
+
+            <!-- Articulating Femoral Head + Neck + Shaft -->
+            <g class="hip-pivot" id="hipPivot">
+              <!-- Femoral Head (Ball) -->
+              <circle cx="182" cy="176" r="28" fill="url(#boneGrad)" class="bone-shell"/>
+              <circle cx="182" cy="176" r="22" class="implant-layer" fill="url(#implantGrad)" stroke="#f2b441" stroke-width="1.4"/>
+              <!-- Femoral Neck & Trochanters & Shaft -->
+              <path d="M198 154 C216 164 236 166 254 158 C272 150 288 170 286 202 C284 242 282 312 284 382 L226 382 C226 312 224 252 214 226 C206 208 194 204 184 200 Z" fill="url(#boneGrad)" class="bone-shell"/>
+              <!-- Robotic Stem Overlay -->
+              <path class="implant-layer" d="M196 184 L244 208 L260 356 L244 356 L230 222 L188 196 Z" fill="url(#implantGrad)" stroke="#f2b441" stroke-width="1.2"/>
+            </g>
+
+            <g class="callout">
+              <circle cx="182" cy="176" r="4" class="callout__dot"/>
+              <line x1="182" y1="176" x2="294" y2="112" class="callout__line"/>
+              <text x="298" y="109" class="callout__txt">FEMORAL HEAD</text>
+              <text x="298" y="121" class="callout__sub">40° CUP INCLINATION</text>
+            </g>
+            <g class="callout">
+              <circle cx="256" cy="260" r="3.5" class="callout__dot"/>
+              <line x1="256" y1="260" x2="298" y2="270" class="callout__line"/>
+              <text x="302" y="267" class="callout__txt">FEMORAL STEM</text>
+              <text x="302" y="279" class="callout__sub">ZERO LEG DISCREPANCY</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Bottom Telemetry Strip -->
+        <div class="ortho-console__foot mono">
+          <div><span>AXIS</span><strong data-tele-1>180.0° NEUTRAL</strong></div>
+          <div><span>TOLERANCE</span><strong data-tele-2>±0.5 MM</strong></div>
+          <div><span>MODALITY</span><strong data-tele-3>ROBOTIC TKR</strong></div>
+        </div>
       </div>
+
       <div class="plate">
         <strong>Dr. Ruchit Shah</strong>
-        <span>MBBS, MS (Orthopaedics) · Gold medallist</span>
+        <span>MBBS, MS (Orthopaedics) · Gold medallist · Robotic Joint Fellowship</span>
       </div>
     </div>
   </div>
@@ -109,7 +311,7 @@
   <div class="hero__foot wrap" data-hero-fade>
     <span class="mono">(Scroll)</span>
     <ul class="hero__creds">
-      <li><b>11</b><span>years in practice</span></li>
+      <li><b>11+ yrs</b><span>surgical &amp; clinical practice</span></li>
       <li><b>Gold medal</b><span>MS Orthopaedics, 2020</span></li>
       <li><b>Robotic</b><span>joint replacement fellowship</span></li>
     </ul>
@@ -119,8 +321,8 @@
 <!-- ============ MARQUEE ============ -->
 <section class="marquee" aria-label="Treatments">
   <div class="marquee__track">
-    <div class="marquee__set"><span>Joint replacement</span><i>◆</i><span>Spine surgery</span><i>◆</i><span>Arthroscopy</span><i>◆</i><span>Fracture treatment</span><i>◆</i><span>Ligament and tendon repair</span><i>◆</i><span>Frozen shoulder</span><i>◆</i><span>Deformity correction</span><i>◆</i></div>
-    <div class="marquee__set" aria-hidden="true"><span>Joint replacement</span><i>◆</i><span>Spine surgery</span><i>◆</i><span>Arthroscopy</span><i>◆</i><span>Fracture treatment</span><i>◆</i><span>Ligament and tendon repair</span><i>◆</i><span>Frozen shoulder</span><i>◆</i><span>Deformity correction</span><i>◆</i></div>
+    <div class="marquee__set"><span>Robotic joint replacement</span><i>◆</i><span>Spine surgery</span><i>◆</i><span>Arthroscopy</span><i>◆</i><span>Fracture care</span><i>◆</i><span>Ligament &amp; tendon repair</span><i>◆</i><span>Frozen shoulder</span><i>◆</i><span>Deformity correction</span><i>◆</i></div>
+    <div class="marquee__set" aria-hidden="true"><span>Robotic joint replacement</span><i>◆</i><span>Spine surgery</span><i>◆</i><span>Arthroscopy</span><i>◆</i><span>Fracture care</span><i>◆</i><span>Ligament &amp; tendon repair</span><i>◆</i><span>Frozen shoulder</span><i>◆</i><span>Deformity correction</span><i>◆</i></div>
   </div>
 </section>
 
@@ -133,19 +335,38 @@
     <div class="about__grid">
       <div class="about__col" data-reveal>
         <h3>Training</h3>
-        <p>MBBS from MGM Medical College, Aurangabad, then an MS in Orthopaedics from Era University, where I graduated as gold medallist in 2020. I went on to a fellowship in joint replacement and robotic joint replacement at Sunshine Hospital, Hyderabad.</p>
+        <p>MBBS from MGM Medical College, Aurangabad, then an MS in Orthopaedics from Era University, where I graduated as gold medallist in 2020. I went on to complete a specialised fellowship in joint replacement and robotic joint replacement at Sunshine Hospital, Hyderabad.</p>
       </div>
       <div class="about__col" data-reveal>
         <h3>Practice</h3>
-        <p>I work across three areas: general orthopaedics, spine surgery and joint replacement. I see patients at 206 Reasons Orthocare Clinic on Forjett Street, on weekday and Saturday evenings and on Sunday mornings.</p>
+        <p>I work across three interconnected pillars: general orthopaedics, spine surgery and joint replacement. I consult at 206 Reasons Orthocare Clinic on Forjett Street, South Mumbai, on weekday and Saturday evenings and Sunday mornings.</p>
       </div>
+    </div>
+
+    <!-- Surgical Philosophy Pillars -->
+    <div class="pillars" data-reveal>
+      <article class="pillar">
+        <span class="mono">01 / Conservative first</span>
+        <h4>Exhaust non-surgical options</h4>
+        <p>Most joint and back problems improve with structured physiotherapy, posture mechanics, medication or targeted injections before surgery is ever discussed.</p>
+      </article>
+      <article class="pillar">
+        <span class="mono">02 / Keyhole &amp; spine</span>
+        <h4>Preserve natural tissue</h4>
+        <p>Arthroscopic ligament reconstruction and targeted spine decompression designed to minimise tissue trauma and shorten recovery timelines.</p>
+      </article>
+      <article class="pillar">
+        <span class="mono">03 / Robotic precision</span>
+        <h4>Sub-millimetre alignment</h4>
+        <p>Fellowship-trained robotic-assisted knee and hip arthroplasty that maps your unique bone anatomy for balanced joint kinematics.</p>
+      </article>
     </div>
 
     <div class="stats">
       <div class="stat" data-reveal><span class="mono">(Experience)</span><b><span data-count="11">11</span> yrs</b><p>In medicine and orthopaedics since registering with the Maharashtra Medical Council in 2015.</p></div>
-      <div class="stat" data-reveal><span class="mono">(Specialities)</span><b><span data-count="3">3</span></b><p>Orthopaedic surgery, spine surgery and joint replacement surgery.</p></div>
-      <div class="stat" data-reveal><span class="mono">(Treatments)</span><b><span data-count="18">18</span></b><p>Surgeries and treatments offered at the clinic, from fractures to arthroscopy.</p></div>
-      <div class="stat" data-reveal><span class="mono">(Bones)</span><b><span data-count="206">206</span></b><p>In the adult human body. The clinic is named for every one of them.</p></div>
+      <div class="stat" data-reveal><span class="mono">(Specialities)</span><b><span data-count="3">3</span></b><p>Orthopaedic surgery, spine surgery and robotic joint replacement surgery.</p></div>
+      <div class="stat" data-reveal><span class="mono">(Treatments)</span><b><span data-count="18">18</span></b><p>Surgeries and targeted procedures offered, from trauma fractures to arthroscopy.</p></div>
+      <div class="stat" data-reveal><span class="mono">(Bones)</span><b><span data-count="206">206</span></b><p>In the adult human body. The clinic is named for every single one of them.</p></div>
     </div>
   </div>
 </section>
@@ -156,74 +377,119 @@
     <div class="sec-head"><span class="mono">(What I treat)</span><span class="mono">002</span></div>
     <div class="expertise__top">
       <h2 class="h2" data-split>Where does it <em>hurt?</em></h2>
-      <p data-reveal>Pick a point on the figure, or a row from the list, to see what I treat there.</p>
+      <p data-reveal>Select an anatomical zone on the radiograph skeleton, or choose a region from the clinical index, to see how it is evaluated and treated.</p>
     </div>
 
     <div class="expertise__grid">
+      <!-- Detailed Anatomical Radiograph Body Map -->
       <div class="figure" data-reveal>
+        <div class="figure__label mono">AP SKELETAL SURVEY // SELECT JOINT</div>
         <svg viewBox="0 0 300 500" aria-hidden="true">
+          <defs>
+            <linearGradient id="skelFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ece8df" stop-opacity="0.16"/>
+              <stop offset="100%" stop-color="#8ea3c0" stop-opacity="0.06"/>
+            </linearGradient>
+          </defs>
+          <!-- Cranium & Mandible -->
           <g class="figure__bones">
-            <circle cx="150" cy="44" r="26"/>
-            <path d="M150 70V96M104 104H196M150 96V236M124 244H176M150 236 124 244M150 236 176 244"/>
-            <path d="M104 104 88 172 80 236M196 104 214 168 226 228"/>
-            <path d="M124 244 116 344 110 448 90 462M176 244 186 340 194 444 214 458"/>
+            <path d="M132 34 C132 16 168 16 168 34 C168 48 162 56 158 62 L142 62 C138 56 132 48 132 34 Z" fill="url(#skelFill)"/>
+            <!-- Cervical Spine -->
+            <path d="M146 62 L146 84 M154 62 L154 84"/>
+            <!-- Clavicles (Collarbones) -->
+            <path d="M148 88 C132 82 114 86 98 96 M152 88 C168 82 186 86 202 96"/>
+            <!-- Sternum & Ribcage -->
+            <path d="M150 86 L150 156" stroke-width="3.2"/>
+            <path d="M146 96 C126 98 118 110 122 120 M154 96 C174 98 182 110 178 120"/>
+            <path d="M146 108 C120 110 112 124 118 134 M154 108 C180 110 188 124 182 134"/>
+            <path d="M146 120 C118 122 112 138 120 148 M154 120 C182 122 188 138 180 148"/>
+            <path d="M146 132 C122 136 118 150 126 158 M154 132 C178 136 182 150 174 158"/>
+            <path d="M146 144 C128 148 124 160 132 166 M154 144 C172 148 176 160 168 166"/>
+            <!-- Thoracic & Lumbar Vertebral Column -->
+            <rect x="145" y="158" width="10" height="8" rx="2" fill="url(#skelFill)"/>
+            <rect x="144" y="170" width="12" height="9" rx="2" fill="url(#skelFill)"/>
+            <rect x="144" y="183" width="12" height="9" rx="2" fill="url(#skelFill)"/>
+            <rect x="143" y="196" width="14" height="9" rx="2" fill="url(#skelFill)"/>
+            <rect x="143" y="209" width="14" height="9" rx="2" fill="url(#skelFill)"/>
+            <!-- Pelvis / Iliac Crests & Sacrum -->
+            <path d="M140 222 L160 222 L156 246 L144 246 Z" fill="url(#skelFill)"/>
+            <path d="M140 224 C120 214 106 226 110 246 C113 258 124 262 132 254 C138 248 140 236 140 224 Z" fill="url(#skelFill)"/>
+            <path d="M160 224 C180 214 194 226 190 246 C187 258 176 262 168 254 C162 248 160 236 160 224 Z" fill="url(#skelFill)"/>
+            <!-- Left & Right Humerus (Upper Arms) -->
+            <path d="M98 98 C92 102 91 112 93 122 L84 174 L91 175 L100 120 C103 110 103 101 98 98 Z" fill="url(#skelFill)"/>
+            <path d="M202 98 C208 102 209 112 207 122 L216 174 L209 175 L200 120 C197 110 197 101 202 98 Z" fill="url(#skelFill)"/>
+            <!-- Forearms (Radius & Ulna) -->
+            <path d="M84 179 L76 234 M91 180 L83 236"/>
+            <path d="M216 179 L224 234 M209 180 L217 236"/>
+            <!-- Femurs (Thigh Bones with Femoral Neck) -->
+            <path d="M124 252 L114 258 L112 340 L120 340 L124 264 L134 252 Z" fill="url(#skelFill)"/>
+            <path d="M176 252 L186 258 L188 340 L180 340 L176 264 L166 252 Z" fill="url(#skelFill)"/>
+            <!-- Tibia & Fibula (Lower Legs) -->
+            <path d="M113 350 L108 446 L115 446 L119 350 Z" fill="url(#skelFill)"/>
+            <path d="M107 356 L102 442"/>
+            <path d="M187 350 L192 446 L185 446 L181 350 Z" fill="url(#skelFill)"/>
+            <path d="M193 356 L198 442"/>
+            <!-- Feet -->
+            <path d="M112 450 L92 464 L116 464 Z" fill="url(#skelFill)"/>
+            <path d="M188 450 L208 464 L184 464 Z" fill="url(#skelFill)"/>
           </g>
           <g class="figure__joints">
-            <circle cx="104" cy="104" r="4"/><circle cx="88" cy="172" r="4"/><circle cx="80" cy="236" r="4"/>
-            <circle cx="214" cy="168" r="4"/><circle cx="226" cy="228" r="4"/>
-            <circle cx="150" cy="124" r="2.6"/><circle cx="150" cy="146" r="2.6"/><circle cx="150" cy="190" r="2.6"/><circle cx="150" cy="212" r="2.6"/>
-            <circle cx="176" cy="244" r="4"/><circle cx="116" cy="344" r="4"/><circle cx="194" cy="444" r="4"/>
+            <circle cx="98" cy="100" r="4.5"/><circle cx="202" cy="100" r="4.5"/>
+            <circle cx="88" cy="177" r="4"/><circle cx="212" cy="177" r="4"/>
+            <circle cx="122" cy="252" r="4.5"/><circle cx="178" cy="252" r="4.5"/>
+            <circle cx="116" cy="345" r="5"/><circle cx="184" cy="345" r="5"/>
+            <circle cx="112" cy="448" r="3.5"/><circle cx="188" cy="448" r="3.5"/>
           </g>
         </svg>
-        <button class="spot" style="--x:65.3%;--y:20.8%" data-region="shoulder" aria-label="Shoulder"><i>01</i></button>
-        <button class="spot" style="--x:50%;--y:33.6%" data-region="spine" aria-label="Spine"><i>02</i></button>
-        <button class="spot" style="--x:41.3%;--y:48.8%" data-region="hip" aria-label="Hip"><i>03</i></button>
-        <button class="spot" style="--x:62%;--y:68%" data-region="knee" aria-label="Knee"><i>04</i></button>
-        <button class="spot" style="--x:36.7%;--y:89.6%" data-region="limb" aria-label="Limbs"><i>05</i></button>
-        <button class="spot" style="--x:71.3%;--y:39.6%" data-region="trauma" aria-label="Fractures and injuries"><i>06</i></button>
+        <button class="spot" style="--x:67.3%;--y:20%" data-region="shoulder" aria-label="Shoulder"><i>01</i></button>
+        <button class="spot" style="--x:50%;--y:37.5%" data-region="spine" aria-label="Spine"><i>02</i></button>
+        <button class="spot" style="--x:40.7%;--y:50.4%" data-region="hip" aria-label="Hip"><i>03</i></button>
+        <button class="spot" style="--x:61.3%;--y:69%" data-region="knee" aria-label="Knee"><i>04</i></button>
+        <button class="spot" style="--x:36.5%;--y:89%" data-region="limb" aria-label="Limbs"><i>05</i></button>
+        <button class="spot" style="--x:71.8%;--y:41%" data-region="trauma" aria-label="Fractures and injuries"><i>06</i></button>
       </div>
 
       <ul class="svc">
         <li class="svc__item" data-region="shoulder">
           <button class="svc__head" aria-expanded="false"><span class="mono">(01)</span><span class="svc__name">Shoulder</span><span class="svc__plus" aria-hidden="true"></span></button>
           <div class="svc__body"><div><div class="svc__inner">
-            <p>Stiffness, pain when lifting the arm, and injuries to the tendons around the joint.</p>
-            <ul class="pills"><li>Frozen shoulder treatment</li><li>Arthroscopy</li><li>Tendon repair</li></ul>
+            <p>Stiffness, pain when lifting the arm, recurrent dislocations and rotator cuff tendon injuries around the shoulder girdle.</p>
+            <ul class="pills"><li>Frozen shoulder treatment</li><li>Shoulder arthroscopy</li><li>Tendon &amp; cuff repair</li></ul>
           </div></div></div>
         </li>
         <li class="svc__item" data-region="spine">
           <button class="svc__head" aria-expanded="false"><span class="mono">(02)</span><span class="svc__name">Spine</span><span class="svc__plus" aria-hidden="true"></span></button>
           <div class="svc__body"><div><div class="svc__inner">
-            <p>Back and neck problems, assessed properly first and operated on only when surgery is the right answer.</p>
-            <ul class="pills"><li>Spine surgery (Ortho)</li><li>Back and neck pain assessment</li></ul>
+            <p>Back and neck pain, slip disc and nerve compression — assessed thoroughly through clinical examination first and operated on only when surgery is genuinely needed.</p>
+            <ul class="pills"><li>Spine surgery (Ortho)</li><li>Slip disc &amp; sciatica care</li><li>Back &amp; neck assessment</li></ul>
           </div></div></div>
         </li>
         <li class="svc__item" data-region="hip">
           <button class="svc__head" aria-expanded="false"><span class="mono">(03)</span><span class="svc__name">Hip</span><span class="svc__plus" aria-hidden="true"></span></button>
           <div class="svc__body"><div><div class="svc__inner">
-            <p>Worn or damaged hip joints and fractures around the hip, including replacement when the joint can no longer be saved.</p>
-            <ul class="pills"><li>Joint replacement</li><li>Fracture treatment</li></ul>
+            <p>Arthritic or avascular hip joints and proximal femoral fractures, including total hip replacement calibrated for equal limb length.</p>
+            <ul class="pills"><li>Total hip replacement</li><li>Hip fracture fixation</li><li>AVN management</li></ul>
           </div></div></div>
         </li>
         <li class="svc__item is-open" data-region="knee">
           <button class="svc__head" aria-expanded="true"><span class="mono">(04)</span><span class="svc__name">Knee</span><span class="svc__plus" aria-hidden="true"></span></button>
           <div class="svc__body"><div><div class="svc__inner">
-            <p>Arthritis, sports injuries and torn ligaments. I am fellowship trained in joint replacement, including robotic joint replacement.</p>
-            <ul class="pills"><li>Joint replacement</li><li>Arthroscopy</li><li>Ligament repair</li></ul>
+            <p>Osteoarthritis, meniscus tears, sports injuries and torn ACL/PCL ligaments. Fellowship-trained in conventional and robotic-assisted total knee replacement.</p>
+            <ul class="pills"><li>Robotic joint replacement</li><li>Knee arthroscopy</li><li>ACL / ligament repair</li></ul>
           </div></div></div>
         </li>
         <li class="svc__item" data-region="limb">
           <button class="svc__head" aria-expanded="false"><span class="mono">(05)</span><span class="svc__name">Limbs and alignment</span><span class="svc__plus" aria-hidden="true"></span></button>
           <div class="svc__body"><div><div class="svc__inner">
-            <p>Limbs that are bent, rotated or uneven, corrected so that the joints above and below carry weight the way they should.</p>
-            <ul class="pills"><li>Correction of deformities</li><li>Limb deformities</li></ul>
+            <p>Limbs that are bowed, rotated or unevenly loaded, corrected surgically or conservatively so joints above and below carry weight symmetrically.</p>
+            <ul class="pills"><li>Correction of deformities</li><li>Limb alignment</li><li>Post-trauma reconstruction</li></ul>
           </div></div></div>
         </li>
         <li class="svc__item" data-region="trauma">
           <button class="svc__head" aria-expanded="false"><span class="mono">(06)</span><span class="svc__name">Fractures and injuries</span><span class="svc__plus" aria-hidden="true"></span></button>
           <div class="svc__body"><div><div class="svc__inner">
-            <p>Broken bones, torn tendons and wounds that need careful, specialist attention to heal well.</p>
-            <ul class="pills"><li>Fracture treatment</li><li>Ligament and tendon repair</li><li>High-risk wound care</li></ul>
+            <p>Complex bone fractures, torn tendons and high-risk soft-tissue wounds managed with stable anatomical fixation for early mobilisation.</p>
+            <ul class="pills"><li>Fracture fixation</li><li>Ligament and tendon repair</li><li>High-risk wound care</li></ul>
           </div></div></div>
         </li>
       </ul>
@@ -241,11 +507,11 @@
     <div class="journey__viewport">
       <div class="journey__rule" aria-hidden="true"><span></span></div>
       <div class="journey__track">
-        <article class="step"><span class="step__no">01</span><h3>Tell me what hurts</h3><p>We start with your story: when it began, what makes it worse, and what you want to get back to doing.</p><span class="mono">Consultation</span></article>
-        <article class="step"><span class="step__no">02</span><h3>Examination</h3><p>I check how the joint moves, where it is tender and how strong it is, then go through any X-rays or scans you bring.</p><span class="mono">Assessment</span></article>
-        <article class="step"><span class="step__no">03</span><h3>A clear diagnosis</h3><p>You hear what the problem is in plain words, along with every sensible option for treating it.</p><span class="mono">Explanation</span></article>
-        <article class="step"><span class="step__no">04</span><h3>Treatment</h3><p>Medication, physiotherapy, an injection or surgery, depending on what your condition actually needs.</p><span class="mono">The plan</span></article>
-        <article class="step"><span class="step__no">05</span><h3>Recovery</h3><p>Follow-up visits and guided rehabilitation until you are moving the way you want to.</p><span class="mono">Follow-up</span></article>
+        <article class="step"><span class="step__no">01</span><h3>Tell me what hurts</h3><p>We start with your story: when it began, what makes it worse, and what daily activities you want to get back to doing.</p><span class="mono">Stage 01 · Consultation</span></article>
+        <article class="step"><span class="step__no">02</span><h3>Examination</h3><p>I test joint range of motion, stability and strength, then review your X-rays, MRI or CT scans frame by frame.</p><span class="mono">Stage 02 · Assessment</span></article>
+        <article class="step"><span class="step__no">03</span><h3>A clear diagnosis</h3><p>You hear what the problem is in plain words, along with every sensible conservative and surgical option for treating it.</p><span class="mono">Stage 03 · Explanation</span></article>
+        <article class="step"><span class="step__no">04</span><h3>Treatment</h3><p>Targeted medication, physiotherapy, an image-guided injection or precision surgery — only what your joint actually needs.</p><span class="mono">Stage 04 · The plan</span></article>
+        <article class="step"><span class="step__no">05</span><h3>Recovery</h3><p>Structured follow-up visits and guided rehabilitation milestones until you are walking and moving with confidence.</p><span class="mono">Stage 05 · Follow-up</span></article>
         <article class="step step--cta"><h3>Take the first step.</h3><a class="btn btn--ink btn--lg" href="#book" data-magnetic><span class="btn__dot"></span>Book an appointment</a></article>
       </div>
     </div>
@@ -264,7 +530,7 @@
         <ol>
           <li data-reveal><time>2022 to 2023</time><div><strong>Fellow, Joint Replacement and Robotic Joint Replacement</strong><span>Sunshine Hospital, Hyderabad</span></div></li>
           <li data-reveal><time>2020 to 2022</time><div><strong>Registrar, Orthopaedics</strong><span>BDBA Shatabdi BMC Hospital, Mumbai</span></div></li>
-          <li data-reveal><time>2020</time><div><strong>MS, Orthopaedics</strong><span>Era University</span></div></li>
+          <li data-reveal><time>2020</time><div><strong>MS, Orthopaedics (Gold Medallist)</strong><span>Era University</span></div></li>
           <li data-reveal><time>2015</time><div><strong>MBBS</strong><span>MGM Medical College, Aurangabad, Maharashtra</span></div></li>
         </ol>
       </div>
@@ -272,13 +538,13 @@
       <div class="honours">
         <div class="medal" data-reveal>
           <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" class="medal__ring"/><circle cx="60" cy="60" r="42" class="medal__disc"/><text x="60" y="68" text-anchor="middle">1st</text></svg>
-          <div><span class="mono">(Award, 2020)</span><strong>Gold medallist</strong><p>Postgraduate MS Orthopaedics</p></div>
+          <div><span class="mono">(Academic distinction, 2020)</span><strong>Gold medallist</strong><p>First Rank in Postgraduate MS Orthopaedics</p></div>
         </div>
         <dl class="facts" data-reveal>
           <div><dt>Registration</dt><dd>Maharashtra Medical Council, No. 2015030999 (2015)</dd></div>
           <div><dt>Membership</dt><dd>Bangalore Orthopaedic Society</dd></div>
-          <div><dt>Specialities</dt><dd>Orthopaedic surgeon, spine surgeon (Ortho), joint replacement surgeon</dd></div>
-          <div><dt>Profile</dt><dd><a href="https://www.practo.com/mumbai/doctor/ruchit-shah-orthopedist" target="_blank" rel="noopener">Verified on Practo ↗</a></dd></div>
+          <div><dt>Specialities</dt><dd>Orthopaedic surgeon, spine surgeon (Ortho), robotic joint replacement surgeon</dd></div>
+          <div><dt>Verified profile</dt><dd><a href="https://www.practo.com/mumbai/doctor/ruchit-shah-orthopedist" target="_blank" rel="noopener">View verified profile on Practo ↗</a></dd></div>
         </dl>
       </div>
     </div>
@@ -311,9 +577,9 @@
         <h2 class="h2" data-split>Let's get you <em>moving.</em></h2>
         <div class="clinic" data-reveal>
           <div>
-            <span class="mono">(Clinic)</span>
+            <span class="mono">(Clinic address)</span>
             <p><strong>206 Reasons Orthocare Clinic</strong><br>C/o Fabulous Clinic, Halima Manzil<br>KVN Cross Lane, Forjett Street<br>Gowalia Tank, Tardeo, Mumbai<br>Near Sai Baba Temple</p>
-            <a class="link" href="https://www.google.com/maps/search/?api=1&query=206+Reasons+Orthocare+Clinic+Forjett+Street+Mumbai" target="_blank" rel="noopener">Get directions ↗</a>
+            <a class="link" href="https://www.google.com/maps/search/?api=1&query=206+Reasons+Orthocare+Clinic+Forjett+Street+Mumbai" target="_blank" rel="noopener">Get directions on Google Maps ↗</a>
           </div>
         </div>
         <p class="emergency" data-reveal><span class="tag__dot"></span><span>Serious injury or accident? Do not wait for an appointment. Call <a href="tel:112">112</a> or go to the nearest emergency department.</span></p>
@@ -321,7 +587,7 @@
 
       <div class="card" data-reveal>
         <div class="card__top">
-          <div><span class="mono">(Consultation)</span><b>₹1,000</b></div>
+          <div><span class="mono">(Consultation fee)</span><b>₹1,000</b></div>
           <span class="status mono"><i></i><span class="status__text">Clinic hours</span></span>
         </div>
         <table class="hours">

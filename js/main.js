@@ -1,5 +1,5 @@
 /* Dr. Ruchit Shah — interactions
-   Works without GSAP/Lenis (CDN offline): reveals, counters, dial and accordions are vanilla.
+   Works without GSAP/Lenis (CDN offline): reveals, counters, joint console and accordions are vanilla.
    GSAP adds smooth scroll, the pinned "Your visit" rail and parallax. */
 (() => {
   const $ = (s, c = document) => c.querySelector(s);
@@ -39,7 +39,7 @@
   /* ---------- reveals + counters ---------- */
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
-  }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
+  }, { threshold: 0.04, rootMargin: '0px' });
   $$('[data-reveal], [data-split]').forEach((el) => io.observe(el));
 
   const countIO = new IntersectionObserver((entries) => {
@@ -61,6 +61,7 @@
   /* ---------- manifesto ---------- */
   const manifesto = $('.manifesto'), mWords = $$('.mw', manifesto);
   function lightWords() {
+    if (!manifesto) return;
     const r = manifesto.getBoundingClientRect(), vh = innerHeight;
     const p = Math.min(1, Math.max(0, (vh * 0.86 - r.top) / (r.height + vh * 0.42)));
     const n = Math.round(p * mWords.length);
@@ -135,29 +136,30 @@
     gsap.set([heroTag, ...heroFades], { autoAlpha: 0, y: 26 });
   }
   function enter() {
+    if (!loader) return;
     loader.classList.add('is-done');
     document.body.classList.remove('is-loading');
     if (lenis) lenis.start();
-    setTimeout(() => loader.remove(), 1300);
+    setTimeout(() => loader.remove(), 1200);
     if (hasGsap && !reduced) {
-      gsap.timeline({ delay: 0.35, defaults: { ease: 'expo.out' } })
+      gsap.timeline({ delay: 0.3, defaults: { ease: 'expo.out' } })
         .to(heroTag, { autoAlpha: 1, y: 0, duration: 1 })
-        .to(heroLines, { yPercent: 0, duration: 1.5, stagger: 0.11 }, 0.05)
-        .to(heroFades, { autoAlpha: 1, y: 0, duration: 1.3, stagger: 0.1 }, 0.55);
+        .to(heroLines, { yPercent: 0, duration: 1.4, stagger: 0.1 }, 0.05)
+        .to(heroFades, { autoAlpha: 1, y: 0, duration: 1.2, stagger: 0.1 }, 0.5);
     }
-    setTimeout(startRotator, 2600);
+    setTimeout(startRotator, 2400);
   }
-  if (reduced) { countEl.textContent = BONES; enter(); }
+  if (reduced) { if (countEl) countEl.textContent = BONES; enter(); }
   else {
-    const t0 = performance.now(), dur = 1700;
+    const t0 = performance.now(), dur = 1450;
     const tick = (t) => {
       const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
-      countEl.textContent = Math.round(BONES * e);
-      loadBar.style.transform = `scaleX(${e})`;
-      if (p < 1) requestAnimationFrame(tick); else setTimeout(enter, 260);
+      if (countEl) countEl.textContent = Math.round(BONES * e);
+      if (loadBar) loadBar.style.transform = `scaleX(${e})`;
+      if (p < 1) requestAnimationFrame(tick); else setTimeout(enter, 220);
     };
     requestAnimationFrame(tick);
-    setTimeout(() => { if (document.body.classList.contains('is-loading')) enter(); }, 4500);
+    setTimeout(() => { if (document.body.classList.contains('is-loading')) enter(); }, 3800);
   }
 
   function startRotator() {
@@ -173,10 +175,11 @@
     }, 2400);
   }
 
-  /* ---------- hero: blueprint spotlight ---------- */
+  /* ---------- hero: blueprint spotlight & interactive anatomical console ---------- */
   const hero = $('.hero');
+  const orthoConsole = $('.ortho-console');
   let pointerIn = false, pointerX = 0.5;
-  if (fine && !reduced) {
+  if (fine && !reduced && hero) {
     hero.addEventListener('mousemove', (e) => {
       const r = hero.getBoundingClientRect();
       hero.style.setProperty('--mx', `${e.clientX - r.left}px`);
@@ -186,42 +189,116 @@
     hero.addEventListener('mouseleave', () => { pointerIn = false; });
   }
 
-  /* ---------- hero: goniometer dial with 206 ticks ---------- */
-  (function dial() {
-    const ticksG = $('.dial__ticks'); if (!ticksG) return;
-    const NS = 'http://www.w3.org/2000/svg', C = 200;
-    const pt = (deg, r) => { const a = deg * Math.PI / 180; return [C + r * Math.cos(a), C + r * Math.sin(a)]; };
-    const ticks = [];
-    for (let i = 0; i < BONES; i++) {
-      const deg = 90 - (i * 360) / BONES; // start at 6 o'clock, run anticlockwise
-      const long = i % 10 === 0;
-      const [x1, y1] = pt(deg, long ? 176 : 182), [x2, y2] = pt(deg, 194);
-      const l = document.createElementNS(NS, 'line');
-      l.setAttribute('x1', x1.toFixed(1)); l.setAttribute('y1', y1.toFixed(1));
-      l.setAttribute('x2', x2.toFixed(1)); l.setAttribute('y2', y2.toFixed(1));
-      ticksG.append(l); ticks.push(l);
-    }
-    const mover = $('.dial__mover'), arc = $('.dial__arc'), degEl = $('.dial__deg');
-    let theta = 0, lit = -1, visible = true;
-    function render() {
-      mover.setAttribute('transform', `rotate(${-theta} ${C} ${C})`);
-      const [sx, sy] = pt(90, 150), [ex, ey] = pt(90 - theta, 150);
-      arc.setAttribute('d', `M${sx} ${sy}A150 150 0 ${theta > 180 ? 1 : 0} 0 ${ex.toFixed(1)} ${ey.toFixed(1)}`);
-      degEl.textContent = Math.round(theta);
-      const n = Math.round((theta / 360) * BONES);
-      if (n !== lit) { ticks.forEach((t, i) => t.classList.toggle('is-lit', i <= n)); lit = n; }
-    }
-    if (reduced) { theta = 135; render(); return; }
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(ticksG.ownerSVGElement);
-    (function loop(t) {
-      if (visible) {
-        // idle: breathe between ~25° and ~140° like a knee bending; pointer: follow the cursor
-        const target = pointerIn ? 10 + pointerX * 150 : 82 + 58 * Math.sin(t / 1500);
-        theta += (target - theta) * 0.06;
-        render();
+  // Subtle 3D tilt on hero console
+  if (fine && !reduced && orthoConsole) {
+    orthoConsole.addEventListener('mousemove', (e) => {
+      const r = orthoConsole.getBoundingClientRect();
+      const rx = ((e.clientY - r.top) / r.height - 0.5) * -6;
+      const ry = ((e.clientX - r.left) / r.width - 0.5) * 6;
+      orthoConsole.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+    });
+    orthoConsole.addEventListener('mouseleave', () => {
+      orthoConsole.style.transform = '';
+    });
+  }
+
+  (function orthoBlueprint() {
+    if (!orthoConsole) return;
+    const tabs = $$('.ortho-tab');
+    const views = $$('.ortho-svg');
+    const degEl = $('.ortho-deg');
+    const hudLabel = $('[data-hud-label]');
+    const hudUnit = $('[data-hud-unit]');
+    const tele1 = $('[data-tele-1]');
+    const tele2 = $('[data-tele-2]');
+    const tele3 = $('[data-tele-3]');
+    const kneePivot = $('#kneePivot');
+    const hipPivot = $('#hipPivot');
+    const implantToggle = $('#implantToggle');
+
+    const jointMeta = {
+      knee: {
+        label: 'FLEXION ANGLE',
+        unit: '°',
+        t1: '180.0° NEUTRAL',
+        t2: '±0.5 MM',
+        t3: 'ROBOTIC TKR'
+      },
+      spine: {
+        label: 'LUMBAR LORDOSIS',
+        unit: '°',
+        t1: 'L1–S1 ALIGNED',
+        t2: '11.4 MM DISC',
+        t3: 'SPINE CARE'
+      },
+      hip: {
+        label: 'HIP ABDUCTION',
+        unit: '°',
+        t1: '40° CUP ANGLE',
+        t2: '+0.3 MM OFFSET',
+        t3: 'TOTAL HIP'
       }
-      requestAnimationFrame(loop);
-    })(0);
+    };
+
+    let activeJoint = 'knee';
+    let angle = 18;
+    let visible = true;
+
+    function setJoint(name) {
+      if (!jointMeta[name]) return;
+      activeJoint = name;
+      tabs.forEach((t) => {
+        const on = t.dataset.joint === name;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', on);
+      });
+      views.forEach((v) => v.classList.toggle('is-active', v.dataset.jointView === name));
+      const m = jointMeta[name];
+      if (hudLabel) hudLabel.textContent = m.label;
+      if (hudUnit) hudUnit.textContent = m.unit;
+      if (tele1) tele1.textContent = m.t1;
+      if (tele2) tele2.textContent = m.t2;
+      if (tele3) tele3.textContent = m.t3;
+    }
+
+    tabs.forEach((t) => t.addEventListener('click', () => setJoint(t.dataset.joint)));
+
+    if (implantToggle) {
+      implantToggle.addEventListener('click', () => {
+        const isOn = implantToggle.classList.toggle('is-on');
+        implantToggle.setAttribute('aria-pressed', isOn);
+        orthoConsole.classList.toggle('hide-implant', !isOn);
+      });
+    }
+
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(orthoConsole);
+
+    function animateJoint(t) {
+      if (visible) {
+        if (activeJoint === 'knee') {
+          const target = pointerIn ? 4 + pointerX * 52 : 20 + 16 * Math.sin(t / 1300);
+          angle += (target - angle) * 0.06;
+          if (kneePivot) kneePivot.setAttribute('transform', `rotate(${-angle.toFixed(2)} 210 205)`);
+          if (degEl) degEl.textContent = Math.round(angle * 2.1); // maps to natural clinical knee flexion (~8° to 118°)
+        } else if (activeJoint === 'hip') {
+          const target = pointerIn ? -6 + pointerX * 28 : 8 + 11 * Math.sin(t / 1500);
+          angle += (target - angle) * 0.06;
+          if (hipPivot) hipPivot.setAttribute('transform', `rotate(${-angle.toFixed(2)} 182 176)`);
+          if (degEl) degEl.textContent = Math.round(36 + angle * 0.5);
+        } else if (activeJoint === 'spine') {
+          const target = 41 + 3 * Math.sin(t / 1600);
+          angle += (target - angle) * 0.06;
+          if (degEl) degEl.textContent = Math.round(angle);
+        }
+      }
+      if (!reduced) requestAnimationFrame(animateJoint);
+    }
+
+    if (reduced) {
+      if (degEl) degEl.textContent = '24';
+    } else {
+      requestAnimationFrame(animateJoint);
+    }
   })();
 
   /* ---------- GSAP: pinned journey + parallax ---------- */
@@ -251,7 +328,6 @@
       .to(track, { x: () => -dist(), ease: 'none' }, 0)
       .to('.journey__rule span', { scaleX: 1, ease: 'none' }, 0);
 
-    // Tap/touch on step cards on mobile to highlight
     steps.forEach((s) => {
       s.addEventListener('click', () => {
         steps.forEach((other) => other.classList.remove('is-active'));
@@ -259,7 +335,7 @@
       });
     });
 
-    gsap.to('.hero__visual', { yPercent: -8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to('.hero__visual', { yPercent: -6, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
     gsap.from('.footer__name', { yPercent: 45, ease: 'none', scrollTrigger: { trigger: '.footer', start: 'top bottom', end: 'bottom bottom', scrub: true } });
     addEventListener('load', () => ScrollTrigger.refresh());
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
@@ -352,13 +428,9 @@
     $$('[data-magnetic]').forEach((el) => {
       el.addEventListener('mousemove', (e) => {
         const r = el.getBoundingClientRect();
-        el.style.transition = 'transform .15s linear, color .45s, border-color .45s';
-        el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.28}px, ${(e.clientY - r.top - r.height / 2) * 0.4}px)`;
+        el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .28}px, ${(e.clientY - r.top - r.height / 2) * .28}px)`;
       });
-      el.addEventListener('mouseleave', () => {
-        el.style.transition = 'transform .9s cubic-bezier(.19,1,.22,1), color .45s, border-color .45s';
-        el.style.transform = '';
-      });
+      el.addEventListener('mouseleave', () => { el.style.transform = ''; });
     });
   }
 })();
