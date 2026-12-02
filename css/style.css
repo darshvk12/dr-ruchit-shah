@@ -437,11 +437,11 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .hosp-card:hover { transform: translateY(-4px); background: var(--surface); border-color: rgba(184, 110, 0, .45); box-shadow: 0 18px 36px -22px rgba(15, 35, 66, .2); }
 .hosp-logo {
   aspect-ratio: 16 / 10; border-radius: 12px; background: #ffffff; border: 1px solid rgba(15, 35, 66, .08);
-  padding: 10px 14px; display: grid; place-items: center; overflow: hidden; margin-bottom: 4px;
+  padding: 10px 14px; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 4px;
 }
 .hosp-logo--soft { background: #e2e2e2; }
-.hosp-logo--dark { background: #00359f; padding: 6px; }
-.hosp-logo img { width: 100%; height: 100%; object-fit: contain; }
+.hosp-logo--dark { background: #00359f; padding: 8px 12px; }
+.hosp-logo img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
 .hosp-card strong { font-family: var(--display); font-weight: 600; font-stretch: 90%; font-size: 15.5px; letter-spacing: -.02em; line-height: 1.2; color: var(--ink); }
 .hosp-card .mono { font-size: 10px; color: var(--mute-l); }
 
