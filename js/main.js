@@ -373,7 +373,7 @@
     const cards = $$('.hosp-flip', grid);
     let flipped = false;
     let inView = false;
-    let paused = false;
+    let firstEnter = true;
     let timer = null;
 
     function renderFlip(next) {
@@ -384,28 +384,31 @@
       if (label) label.textContent = flipped ? '07–12 / 12 Hospitals' : '01–06 / 12 Hospitals';
     }
 
-    function scheduleNext() {
+    function scheduleNext(delay = 3200) {
       clearTimeout(timer);
-      if (reduced || !inView || paused) return;
+      if (!inView) return;
       timer = setTimeout(() => {
         renderFlip(!flipped);
-        scheduleNext();
-      }, 3600);
+        scheduleNext(3200);
+      }, delay);
     }
 
     new IntersectionObserver(([e]) => {
       inView = e.isIntersecting;
-      if (inView) scheduleNext();
-      else clearTimeout(timer);
-    }, { threshold: 0.2 }).observe(grid);
-
-    grid.addEventListener('mouseenter', () => { paused = true; clearTimeout(timer); });
-    grid.addEventListener('mouseleave', () => { paused = false; scheduleNext(); });
+      if (inView) {
+        const delay = firstEnter ? 1600 : 3200;
+        firstEnter = false;
+        scheduleNext(delay);
+      } else {
+        clearTimeout(timer);
+      }
+    }, { threshold: 0.05 }).observe(grid);
 
     if (btn) {
       btn.addEventListener('click', () => {
+        firstEnter = false;
         renderFlip(!flipped);
-        scheduleNext();
+        scheduleNext(3200);
       });
     }
 

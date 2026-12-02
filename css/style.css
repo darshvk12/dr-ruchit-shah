@@ -140,7 +140,8 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
   -webkit-mask-image: radial-gradient(460px circle at var(--mx) var(--my), #000, transparent 75%); mask-image: radial-gradient(460px circle at var(--mx) var(--my), #000, transparent 75%); }
 .hero__glow { position: absolute; width: 52vmax; height: 52vmax; right: -12vmax; top: -12vmax; border-radius: 50%; pointer-events: none;
   background: radial-gradient(circle, rgba(242, 180, 65, .14), rgba(15, 35, 66, .04) 45%, transparent 72%); }
-.hero__layout { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, .9fr); gap: clamp(24px, 4vw, 68px); align-items: center; }
+.hero__layout { position: relative; display: grid; grid-template-columns: minmax(0, auto) minmax(340px, 1fr); gap: clamp(24px, 3.5vw, 56px); align-items: center; }
+.hero__copy { max-width: 620px; }
 .hero__tag { margin-bottom: clamp(14px, 2vh, 26px); }
 .hero__title { font-family: var(--display); font-weight: 650; font-stretch: 84%; font-size: clamp(42px, min(7.2vw, 10.2vh), 134px); line-height: 1.01; letter-spacing: -.045em; color: var(--ink); }
 .line { display: block; overflow: hidden; padding: 0 .05em .08em; margin: 0 -.05em 0; }
@@ -153,7 +154,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(18px, 2.4vh, 32px); }
 
 /* ---------- Hero Orthopaedic Anatomical Blueprint Console (Clinical Workstation) ---------- */
-.hero__visual { position: relative; justify-self: end; width: 100%; max-width: clamp(320px, 47vh, 470px); perspective: 1200px; }
+.hero__visual { position: relative; justify-self: center; margin-right: clamp(0px, 2.5vw, 44px); width: 100%; max-width: clamp(340px, 49vh, 470px); perspective: 1200px; }
 .ortho-console {
   position: relative;
   border-radius: 24px;
@@ -595,7 +596,8 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 }
 @media (max-width: 900px) {
   .hero__layout { grid-template-columns: 1fr; }
-  .hero__visual { justify-self: center; max-width: 440px; }
+  .hero__copy { max-width: none; }
+  .hero__visual { justify-self: center; margin-right: 0; max-width: 440px; }
   .hero__foot > .mono { display: none; }
   .hero__creds { width: 100%; justify-content: space-between; gap: 16px; }
   .about__grid, .pillars, .expertise__top, .expertise__grid, .creds__grid, .faq__grid, .book__grid, .footer__top { grid-template-columns: 1fr; }
