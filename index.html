@@ -511,28 +511,95 @@
       </div>
     </div>
 
-    <!-- Associated Mumbai Hospitals -->
+    <!-- Associated Mumbai Hospitals (6-Card 3D Flip Loop) -->
     <div class="hospitals" id="hospitals" data-reveal>
       <div class="hospitals__head">
         <div>
           <span class="mono">(Surgical privileges &amp; affiliations)</span>
           <h3>Associated Hospitals across Mumbai</h3>
         </div>
-        <p>Performing joint replacement, arthroscopy, spine, and trauma surgeries at 12 leading Mumbai hospitals.</p>
+        <div class="hospitals__meta">
+          <p>Performing joint replacement, arthroscopy, spine, and trauma surgeries at 12 leading Mumbai hospitals.</p>
+          <button type="button" class="hosp-toggle mono" id="hospFlipBtn" aria-pressed="false" title="Flip cards to view the next 6 hospitals">
+            <span class="hosp-toggle__dot"></span>
+            <span id="hospSetLabel">01–06 / 12 Hospitals</span>
+            <span class="hosp-toggle__icon" aria-hidden="true">↻</span>
+          </button>
+        </div>
       </div>
-      <ul class="hospitals__grid">
-        <li class="hosp-card"><div class="hosp-logo"><img src="assets/hospitals/saifee.webp" alt="Saifee Hospital logo" loading="lazy"></div><strong>Saifee Hospital</strong><span class="mono">Charni Road</span></li>
-        <li class="hosp-card"><div class="hosp-logo"><img src="assets/hospitals/bhatia.jpg" alt="Bhatia Hospital logo" loading="lazy"></div><strong>Bhatia Hospital</strong><span class="mono">Tardeo</span></li>
-        <li class="hosp-card"><div class="hosp-logo"><img src="assets/hospitals/wockhardt.jpg" alt="Wockhardt Hospitals logo" loading="lazy"></div><strong>Wockhardt Hospitals</strong><span class="mono">Mumbai Central</span></li>
-        <li class="hosp-card"><div class="hosp-logo"><img src="assets/hospitals/elizabeth.png" alt="St. Elizabeth's Hospital logo" loading="lazy"></div><strong>St. Elizabeth’s Hospital</strong><span class="mono">Malabar Hill</span></li>
-        <li class="hosp-card"><div class="hosp-logo"><img src="assets/hospitals/apollo-spectra.png" alt="Apollo Spectra Hospitals logo" loading="lazy"></div><strong>Apollo Spectra Hospitals</strong><span class="mono">Tardeo · Mumbai</span></li>
-        <li class="hosp-card"><div class="hosp-logo"><img src="assets/hospitals/criticare.png" alt="CritiCare Hospital logo" loading="lazy"></div><strong>CritiCare Hospital</strong><span class="mono">Mumbai</span></li>
-        <li class="hosp-card"><div class="hosp-logo"><img src="assets/hospitals/thunga.png" alt="Thunga Hospitals logo" loading="lazy"></div><strong>Thunga Hospitals</strong><span class="mono">Mumbai</span></li>
-        <li class="hosp-card"><div class="hosp-logo"><img src="assets/hospitals/atlantis.png" alt="Atlantis Multi Speciality Hospital logo" loading="lazy"></div><strong>Atlantis Multi Speciality</strong><span class="mono">Mumbai</span></li>
-        <li class="hosp-card"><div class="hosp-logo"><img src="assets/hospitals/cmj.png" alt="CMJ Hospital logo" loading="lazy"></div><strong>CMJ Hospital</strong><span class="mono">Mumbai</span></li>
-        <li class="hosp-card"><div class="hosp-logo"><img src="assets/hospitals/kg-mittal.png" alt="K. G. Mittal Hospital logo" loading="lazy"></div><strong>K. G. Mittal Hospital</strong><span class="mono">Marine Drive</span></li>
-        <li class="hosp-card"><div class="hosp-logo hosp-logo--soft"><img src="assets/hospitals/garg.png" alt="Garg Multispeciality Hospital logo" loading="lazy"></div><strong>Garg Multispeciality Hospital</strong><span class="mono">Mumbai</span></li>
-        <li class="hosp-card"><div class="hosp-logo hosp-logo--dark"><img src="assets/hospitals/siddhivinayak.jpg" alt="Siddhivinayak Healthcare General Hospital &amp; ICU logo" loading="lazy"></div><strong>Siddhivinayak Healthcare</strong><span class="mono">Hospital &amp; ICU</span></li>
+      <ul class="hospitals__grid" id="hospitalsGrid">
+        <li class="hosp-flip" style="--i:0">
+          <div class="hosp-flip__inner">
+            <div class="hosp-face hosp-face--front">
+              <div class="hosp-logo"><img src="assets/hospitals/saifee.webp" alt="Saifee Hospital logo"></div>
+              <strong>Saifee Hospital</strong><span class="mono">Charni Road</span>
+            </div>
+            <div class="hosp-face hosp-face--back">
+              <div class="hosp-logo"><img src="assets/hospitals/thunga.png" alt="Thunga Hospitals logo"></div>
+              <strong>Thunga Hospitals</strong><span class="mono">Mumbai</span>
+            </div>
+          </div>
+        </li>
+        <li class="hosp-flip" style="--i:1">
+          <div class="hosp-flip__inner">
+            <div class="hosp-face hosp-face--front">
+              <div class="hosp-logo"><img src="assets/hospitals/bhatia.jpg" alt="Bhatia Hospital logo"></div>
+              <strong>Bhatia Hospital</strong><span class="mono">Tardeo</span>
+            </div>
+            <div class="hosp-face hosp-face--back">
+              <div class="hosp-logo"><img src="assets/hospitals/atlantis.png" alt="Atlantis Multi Speciality Hospital logo"></div>
+              <strong>Atlantis Multi Speciality</strong><span class="mono">Mumbai</span>
+            </div>
+          </div>
+        </li>
+        <li class="hosp-flip" style="--i:2">
+          <div class="hosp-flip__inner">
+            <div class="hosp-face hosp-face--front">
+              <div class="hosp-logo"><img src="assets/hospitals/wockhardt.jpg" alt="Wockhardt Hospitals logo"></div>
+              <strong>Wockhardt Hospitals</strong><span class="mono">Mumbai Central</span>
+            </div>
+            <div class="hosp-face hosp-face--back">
+              <div class="hosp-logo"><img src="assets/hospitals/cmj.png" alt="CMJ Hospital logo"></div>
+              <strong>CMJ Hospital</strong><span class="mono">Mumbai</span>
+            </div>
+          </div>
+        </li>
+        <li class="hosp-flip" style="--i:3">
+          <div class="hosp-flip__inner">
+            <div class="hosp-face hosp-face--front">
+              <div class="hosp-logo"><img src="assets/hospitals/elizabeth.png" alt="St. Elizabeth's Hospital logo"></div>
+              <strong>St. Elizabeth’s Hospital</strong><span class="mono">Malabar Hill</span>
+            </div>
+            <div class="hosp-face hosp-face--back">
+              <div class="hosp-logo"><img src="assets/hospitals/kg-mittal.png" alt="K. G. Mittal Hospital logo"></div>
+              <strong>K. G. Mittal Hospital</strong><span class="mono">Marine Drive</span>
+            </div>
+          </div>
+        </li>
+        <li class="hosp-flip" style="--i:4">
+          <div class="hosp-flip__inner">
+            <div class="hosp-face hosp-face--front">
+              <div class="hosp-logo"><img src="assets/hospitals/apollo-spectra.png" alt="Apollo Spectra Hospitals logo"></div>
+              <strong>Apollo Spectra Hospitals</strong><span class="mono">Tardeo · Mumbai</span>
+            </div>
+            <div class="hosp-face hosp-face--back">
+              <div class="hosp-logo hosp-logo--soft"><img src="assets/hospitals/garg.png" alt="Garg Multispeciality Hospital logo"></div>
+              <strong>Garg Multispeciality Hospital</strong><span class="mono">Mumbai</span>
+            </div>
+          </div>
+        </li>
+        <li class="hosp-flip" style="--i:5">
+          <div class="hosp-flip__inner">
+            <div class="hosp-face hosp-face--front">
+              <div class="hosp-logo"><img src="assets/hospitals/criticare.png" alt="CritiCare Hospital logo"></div>
+              <strong>CritiCare Hospital</strong><span class="mono">Mumbai</span>
+            </div>
+            <div class="hosp-face hosp-face--back">
+              <div class="hosp-logo hosp-logo--dark"><img src="assets/hospitals/siddhivinayak.jpg" alt="Siddhivinayak Healthcare General Hospital &amp; ICU logo"></div>
+              <strong>Siddhivinayak Healthcare</strong><span class="mono">Hospital &amp; ICU</span>
+            </div>
+          </div>
+        </li>
       </ul>
     </div>
   </div>

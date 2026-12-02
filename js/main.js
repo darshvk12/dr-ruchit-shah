@@ -364,6 +364,58 @@
   const startOpen = items.find((i) => i.classList.contains('is-open'));
   if (startOpen) spots.forEach((s) => s.classList.toggle('is-active', s.dataset.region === startOpen.dataset.region));
 
+  /* ---------- associated hospitals 6-card 3D flip loop ---------- */
+  (function hospitalsLoop() {
+    const grid = $('#hospitalsGrid');
+    if (!grid) return;
+    const btn = $('#hospFlipBtn');
+    const label = $('#hospSetLabel');
+    const cards = $$('.hosp-flip', grid);
+    let flipped = false;
+    let inView = false;
+    let paused = false;
+    let timer = null;
+
+    function renderFlip(next) {
+      flipped = next;
+      cards.forEach((c) => c.classList.remove('is-manual-flipped'));
+      grid.classList.toggle('is-flipped', flipped);
+      if (btn) btn.setAttribute('aria-pressed', String(flipped));
+      if (label) label.textContent = flipped ? '07–12 / 12 Hospitals' : '01–06 / 12 Hospitals';
+    }
+
+    function scheduleNext() {
+      clearTimeout(timer);
+      if (reduced || !inView || paused) return;
+      timer = setTimeout(() => {
+        renderFlip(!flipped);
+        scheduleNext();
+      }, 3600);
+    }
+
+    new IntersectionObserver(([e]) => {
+      inView = e.isIntersecting;
+      if (inView) scheduleNext();
+      else clearTimeout(timer);
+    }, { threshold: 0.2 }).observe(grid);
+
+    grid.addEventListener('mouseenter', () => { paused = true; clearTimeout(timer); });
+    grid.addEventListener('mouseleave', () => { paused = false; scheduleNext(); });
+
+    if (btn) {
+      btn.addEventListener('click', () => {
+        renderFlip(!flipped);
+        scheduleNext();
+      });
+    }
+
+    cards.forEach((c) => {
+      c.addEventListener('click', () => {
+        c.classList.toggle('is-manual-flipped');
+      });
+    });
+  })();
+
   /* ---------- verified patient reviews carousel ---------- */
   (function voices() {
     const slides = $$('.voice');

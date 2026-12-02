@@ -423,19 +423,51 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .facts a, .link, .emergency a { border-bottom: 1px solid currentColor; transition: color .3s; }
 .facts a:hover, .link:hover, .emergency a:hover { color: var(--amber-deep); }
 
-/* ---------- associated hospitals grid ---------- */
+/* ---------- associated hospitals 6-card 3D flip grid ---------- */
 .hospitals { margin-top: clamp(56px, 8vw, 110px); padding-top: clamp(40px, 5.5vw, 72px); border-top: 1px solid var(--line-l); }
 .hospitals__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 36px; margin-bottom: clamp(28px, 4vw, 44px); }
 .hospitals__head .mono { display: block; color: var(--amber-deep); margin-bottom: 8px; }
 .hospitals__head h3 { font-family: var(--display); font-weight: 600; font-stretch: 88%; font-size: clamp(26px, 3vw, 44px); line-height: 1.04; letter-spacing: -.04em; color: var(--ink); }
-.hospitals__head p { max-width: 42ch; color: var(--mute-l); font-size: 15px; }
-.hospitals__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.hosp-card {
-  padding: 18px; border-radius: 18px; background: var(--bg); border: 1px solid rgba(15, 35, 66, .1);
-  display: grid; gap: 8px; align-content: start;
-  transition: transform .4s var(--ease), border-color .35s, box-shadow .4s var(--ease), background .35s;
+.hospitals__meta { display: grid; gap: 12px; justify-items: start; max-width: 44ch; }
+.hospitals__meta p { color: var(--mute-l); font-size: 15px; }
+.hosp-toggle {
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 7px 14px; border-radius: 999px;
+  background: var(--bg); border: 1px solid rgba(15, 35, 66, .16);
+  color: var(--ink); font-size: 11px;
+  transition: border-color .3s, background .3s, transform .3s var(--ease);
 }
-.hosp-card:hover { transform: translateY(-4px); background: var(--surface); border-color: rgba(184, 110, 0, .45); box-shadow: 0 18px 36px -22px rgba(15, 35, 66, .2); }
+.hosp-toggle:hover { border-color: var(--amber-deep); background: var(--surface); }
+.hosp-toggle__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--amber-deep); animation: ping 2s ease-out infinite; }
+.hosp-toggle__icon { display: inline-block; transition: transform .5s var(--ease); font-size: 13px; }
+.hosp-toggle[aria-pressed="true"] .hosp-toggle__icon { transform: rotate(180deg); }
+
+.hospitals__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.hosp-flip { perspective: 1200px; cursor: pointer; }
+.hosp-flip__inner {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform .85s var(--ease-io);
+  transition-delay: calc(var(--i, 0) * 95ms);
+}
+.hospitals__grid.is-flipped .hosp-flip__inner,
+.hosp-flip.is-manual-flipped .hosp-flip__inner {
+  transform: rotateY(180deg);
+}
+.hospitals__grid.is-flipped .hosp-flip.is-manual-flipped .hosp-flip__inner {
+  transform: rotateY(0deg);
+}
+.hosp-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  padding: 20px; border-radius: 20px; background: var(--bg); border: 1px solid rgba(15, 35, 66, .11);
+  display: grid; gap: 8px; align-content: start;
+  box-shadow: 0 12px 28px -22px rgba(15, 35, 66, .18);
+  transition: border-color .35s, box-shadow .35s, background .35s;
+}
+.hosp-flip:hover .hosp-face { background: var(--surface); border-color: rgba(184, 110, 0, .48); box-shadow: 0 20px 38px -22px rgba(15, 35, 66, .22); }
+.hosp-face--back { transform: rotateY(180deg); }
 .hosp-logo {
   aspect-ratio: 16 / 10; border-radius: 12px; background: #ffffff; border: 1px solid rgba(15, 35, 66, .08);
   padding: 10px 14px; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 4px;
@@ -443,8 +475,8 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .hosp-logo--soft { background: #e2e2e2; }
 .hosp-logo--dark { background: #00359f; padding: 8px 12px; }
 .hosp-logo img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
-.hosp-card strong { font-family: var(--display); font-weight: 600; font-stretch: 90%; font-size: 15.5px; letter-spacing: -.02em; line-height: 1.2; color: var(--ink); }
-.hosp-card .mono { font-size: 10px; color: var(--mute-l); }
+.hosp-face strong { font-family: var(--display); font-weight: 600; font-stretch: 90%; font-size: 16.5px; letter-spacing: -.02em; line-height: 1.2; color: var(--ink); }
+.hosp-face .mono { font-size: 10.5px; color: var(--mute-l); }
 
 /* ---------- verified patient voices (Clean Warm Tint) ---------- */
 .voices { padding-block: clamp(90px, 12vw, 170px); position: relative; overflow: hidden; background: var(--tint); }
@@ -565,7 +597,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
   .hero__foot > .mono { display: none; }
   .hero__creds { width: 100%; justify-content: space-between; gap: 16px; }
   .about__grid, .pillars, .expertise__top, .expertise__grid, .creds__grid, .faq__grid, .book__grid, .footer__top { grid-template-columns: 1fr; }
-  .hospitals__grid { grid-template-columns: repeat(3, 1fr); }
+  .hospitals__grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
   .expertise__top p { justify-self: start; }
   .stats { grid-template-columns: 1fr 1fr; }
   .stat { padding: 24px 16px 24px 0; border-bottom: 1px solid var(--line-l); }
@@ -601,7 +633,8 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
   .voices__bar { display: none; }
   .voices__count { margin-right: auto; }
   .hospitals__grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  .hosp-card { padding: 14px; }
+  .hosp-face { padding: 14px; }
+  .hosp-face strong { font-size: 14.5px; }
 }
 @media (max-width: 400px) {
   .stats { grid-template-columns: 1fr; }
