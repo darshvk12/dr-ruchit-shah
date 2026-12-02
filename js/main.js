@@ -364,6 +364,33 @@
   const startOpen = items.find((i) => i.classList.contains('is-open'));
   if (startOpen) spots.forEach((s) => s.classList.toggle('is-active', s.dataset.region === startOpen.dataset.region));
 
+  /* ---------- verified patient reviews carousel ---------- */
+  (function voices() {
+    const slides = $$('.voice');
+    if (!slides.length) return;
+    const countEl = $('.voices__count b');
+    const bar = $('.voices__bar span');
+    let idx = 0, timer = null;
+
+    function show(n) {
+      idx = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('is-active', i === idx));
+      if (countEl) countEl.textContent = String(idx + 1).padStart(2, '0');
+      if (bar) {
+        bar.classList.remove('is-running');
+        void bar.offsetWidth;
+        if (!reduced) bar.classList.add('is-running');
+      }
+      clearTimeout(timer);
+      if (!reduced) timer = setTimeout(() => show(idx + 1), 7000);
+    }
+
+    $$('[data-voice]').forEach((btn) => {
+      btn.addEventListener('click', () => show(btn.dataset.voice === 'next' ? idx + 1 : idx - 1));
+    });
+    show(0);
+  })();
+
   /* ---------- FAQ ---------- */
   const qas = $$('.qa__item');
   qas.forEach((q) => $('.qa__q', q).addEventListener('click', () => {
@@ -373,18 +400,34 @@
     refreshSoon();
   }));
 
-  /* ---------- clinic hours: today + open now (India time) ---------- */
+  /* ---------- clinic hours: today + open now (Opera House & Kandivali, India time) ---------- */
   (function hours() {
     const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
     const get = (t) => parts.find((p) => p.type === t).value;
     const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
     const mins = (+get('hour') % 24) * 60 + +get('minute');
     $$('.hours tr').forEach((tr) => tr.classList.toggle('is-today', tr.dataset.days.split(',').includes(String(day))));
-    const [open, close] = day === 0 ? [600, 840] : [1140, 1380];
+
+    const isKandivaliDay = [2, 4, 6].includes(day); // Tue, Thu, Sat 12:00-14:00
+    const isOperaDay = day >= 1 && day <= 6;       // Mon-Sat 18:00-20:00
     const status = $('.status'), text = $('.status__text');
-    if (mins >= open && mins < close) { status.classList.add('is-open'); text.textContent = 'Open now'; }
-    else if (mins < open) text.textContent = day === 0 ? 'Opens 10:00 AM' : 'Opens 7:00 PM';
-    else text.textContent = day === 6 ? 'Opens Sun 10:00 AM' : 'Opens tomorrow 7:00 PM';
+    if (!status || !text) return;
+
+    if (isKandivaliDay && mins >= 720 && mins < 840) {
+      status.classList.add('is-open');
+      text.textContent = 'Open now · Kandivali';
+    } else if (isOperaDay && mins >= 1080 && mins < 1200) {
+      status.classList.add('is-open');
+      text.textContent = 'Open now · Opera House';
+    } else if (isKandivaliDay && mins < 720) {
+      text.textContent = 'Opens 12:00 PM · Kandivali';
+    } else if (isOperaDay && mins < 1080) {
+      text.textContent = 'Opens 6:00 PM · Opera House';
+    } else if (day === 6) {
+      text.textContent = 'Opens Mon 6:00 PM · Opera House';
+    } else {
+      text.textContent = day === 0 ? 'Opens Mon 6:00 PM · Opera House' : ([1, 3, 5].includes(day) ? 'Opens Tue/Thu/Sat 12 PM' : 'Opens tomorrow 6:00 PM');
+    }
   })();
 
   /* ---------- contact settings from <body data-phone data-whatsapp> ---------- */
@@ -400,7 +443,13 @@
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       if (!name.value.trim()) { name.parentElement.classList.add('is-bad'); name.focus(); return; }
-      const lines = [`Hello Dr. Shah, I would like to book an appointment.`, `Name: ${name.value.trim()}`, `Problem area: ${form.elements.area.value}`];
+      const clinicChoice = form.elements.clinic ? form.elements.clinic.value : 'Opera House';
+      const lines = [
+        `Hello Dr. Ruchit Shah, I would like to book an appointment.`,
+        `Name: ${name.value.trim()}`,
+        `Preferred clinic: ${clinicChoice}`,
+        `Problem area: ${form.elements.area.value}`
+      ];
       if (ta.value.trim()) lines.push(`Note: ${ta.value.trim()}`);
       window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
     });
