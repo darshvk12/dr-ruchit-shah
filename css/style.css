@@ -443,8 +443,9 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 .hosp-toggle[aria-pressed="true"] .hosp-toggle__icon { transform: rotate(180deg); }
 
 .hospitals__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.hosp-flip { perspective: 1200px; cursor: pointer; }
+.hosp-flip { perspective: 1200px; cursor: pointer; height: 100%; }
 .hosp-flip__inner {
+  height: 100%;
   display: grid;
   transform-style: preserve-3d;
   transition: transform .85s var(--ease-io);
@@ -458,6 +459,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
   transform: rotateY(0deg);
 }
 .hosp-face {
+  height: 100%;
   grid-area: 1 / 1;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
